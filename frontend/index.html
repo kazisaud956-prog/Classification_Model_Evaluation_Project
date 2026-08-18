@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -19,7 +20,10 @@
         ModelEval AI — Classification Performance
     </title>
 
-    <!-- Google Fonts -->
+
+    <!-- =====================================================
+         GOOGLE FONTS
+    ====================================================== -->
 
     <link
         rel="preconnect"
@@ -37,7 +41,10 @@
         rel="stylesheet"
     >
 
-    <!-- Stylesheet -->
+
+    <!-- =====================================================
+         STYLESHEET
+    ====================================================== -->
 
     <link
         rel="stylesheet"
@@ -56,22 +63,14 @@
 
     <div
         id="pageLoader"
-        class="page-loader"
+        class="loader-overlay"
     >
 
-        <div class="loader-content">
+        <div class="spinner"></div>
 
-            <div class="loader-logo">
-                ME
-            </div>
-
-            <div class="loader-spinner"></div>
-
-            <p>
-                Loading evaluation engine...
-            </p>
-
-        </div>
+        <p>
+            Loading evaluation engine...
+        </p>
 
     </div>
 
@@ -85,17 +84,21 @@
         <div class="nav-container">
 
 
+            <!-- BRAND -->
+
             <div class="brand">
 
                 <div class="brand-icon">
                     ME
                 </div>
 
+
                 <div>
 
                     <div class="brand-name">
                         Model<span>Eval</span>
                     </div>
+
 
                     <div class="brand-subtitle">
                         AI PERFORMANCE LAB
@@ -106,6 +109,8 @@
             </div>
 
 
+            <!-- STATUS -->
+
             <div class="nav-status">
 
                 <span class="status-dot"></span>
@@ -114,17 +119,21 @@
 
             </div>
 
-
         </div>
 
     </header>
 
 
     <!-- =====================================================
-         HERO
+         MAIN CONTENT
     ====================================================== -->
 
     <main>
+
+
+        <!-- =================================================
+             HERO
+        ================================================== -->
 
         <section class="hero">
 
@@ -137,6 +146,9 @@
 
             <div class="hero-content">
 
+
+                <!-- EYEBROW -->
+
                 <div class="eyebrow">
 
                     <span>
@@ -147,6 +159,8 @@
 
                 </div>
 
+
+                <!-- TITLE -->
 
                 <h1>
 
@@ -160,6 +174,8 @@
                 </h1>
 
 
+                <!-- DESCRIPTION -->
+
                 <p>
 
                     Evaluate your classification model beyond
@@ -168,6 +184,8 @@
 
                 </p>
 
+
+                <!-- TAGS -->
 
                 <div class="hero-tags">
 
@@ -199,15 +217,19 @@
             <div class="container">
 
 
-                <!-- HEADER -->
+                <!-- =================================================
+                     DASHBOARD HEADER
+                ================================================== -->
 
                 <div class="dashboard-heading">
+
 
                     <div>
 
                         <span class="section-kicker">
                             PERFORMANCE OVERVIEW
                         </span>
+
 
                         <h2>
                             Model Evaluation
@@ -233,6 +255,8 @@
 
                 <div class="metrics-grid">
 
+
+                    <!-- ACCURACY -->
 
                     <div class="metric-card">
 
@@ -266,6 +290,8 @@
                     </div>
 
 
+                    <!-- PRECISION -->
+
                     <div class="metric-card highlight">
 
                         <div class="metric-top">
@@ -297,6 +323,8 @@
 
                     </div>
 
+
+                    <!-- RECALL -->
 
                     <div class="metric-card">
 
@@ -330,6 +358,8 @@
                     </div>
 
 
+                    <!-- F1-SCORE -->
+
                     <div class="metric-card">
 
                         <div class="metric-top">
@@ -346,7 +376,7 @@
 
 
                         <div
-                            id="f1Score"
+                            id="f1"
                             class="metric-value"
                         >
                             —
@@ -361,6 +391,8 @@
 
                     </div>
 
+
+                    <!-- ROC-AUC -->
 
                     <div class="metric-card roc-card">
 
@@ -378,7 +410,7 @@
 
 
                         <div
-                            id="rocAuc"
+                            id="roc_auc"
                             class="metric-value"
                         >
                             —
@@ -404,17 +436,22 @@
                 <div class="analytics-grid">
 
 
-                    <!-- CONFUSION MATRIX -->
+                    <!-- =================================================
+                         CONFUSION MATRIX
+                    ================================================== -->
 
                     <div class="panel confusion-panel">
 
+
                         <div class="panel-header">
+
 
                             <div>
 
                                 <span class="panel-kicker">
                                     CLASSIFICATION RESULTS
                                 </span>
+
 
                                 <h3>
                                     Confusion Matrix
@@ -455,6 +492,7 @@
                                     <div class="matrix-heading">
                                         Class 0
                                     </div>
+
 
                                     <div class="matrix-heading">
                                         Class 1
@@ -509,26 +547,44 @@
                         </div>
 
 
+                        <!-- MATRIX LEGEND -->
+
                         <div class="matrix-legend">
 
+
                             <span>
+
                                 <i class="legend-dot tn-dot"></i>
+
                                 True Negative
+
                             </span>
 
+
                             <span>
+
                                 <i class="legend-dot fp-dot"></i>
+
                                 False Positive
+
                             </span>
 
+
                             <span>
+
                                 <i class="legend-dot fn-dot"></i>
+
                                 False Negative
+
                             </span>
 
+
                             <span>
+
                                 <i class="legend-dot tp-dot"></i>
+
                                 True Positive
+
                             </span>
 
                         </div>
@@ -536,11 +592,15 @@
                     </div>
 
 
-                    <!-- WHY ACCURACY FAILS -->
+                    <!-- =================================================
+                         WHY ACCURACY FAILS
+                    ================================================== -->
 
                     <div class="panel insight-panel">
 
+
                         <div class="panel-header">
+
 
                             <div>
 
@@ -548,11 +608,13 @@
                                     ML INSIGHT
                                 </span>
 
+
                                 <h3>
                                     Why Accuracy Can Mislead
                                 </h3>
 
                             </div>
+
 
                             <span class="insight-icon">
                                 !
@@ -563,7 +625,11 @@
 
                         <div class="insight-content">
 
+
+                            <!-- IMBALANCE VISUAL -->
+
                             <div class="imbalance-visual">
+
 
                                 <div
                                     id="classZeroBar"
@@ -573,6 +639,7 @@
                                     <span>
                                         Class 0
                                     </span>
+
 
                                     <strong>
                                         95%
@@ -589,6 +656,7 @@
                                     <span>
                                         Class 1
                                     </span>
+
 
                                     <strong>
                                         5%
@@ -610,13 +678,16 @@
 
                             <div class="insight-example">
 
+
                                 <span>
                                     DUMMY MODEL
                                 </span>
 
+
                                 <strong>
                                     95% Accuracy
                                 </strong>
+
 
                                 <small>
                                     0% Recall on minority class
@@ -637,7 +708,6 @@
 
                     </div>
 
-
                 </div>
 
 
@@ -647,13 +717,16 @@
 
                 <div class="panel performance-panel">
 
+
                     <div class="panel-header">
+
 
                         <div>
 
                             <span class="panel-kicker">
                                 METRIC COMPARISON
                             </span>
+
 
                             <h3>
                                 Performance Across Metrics
@@ -667,11 +740,15 @@
                     <div class="performance-bars">
 
 
+                        <!-- ACCURACY -->
+
                         <div class="performance-row">
+
 
                             <div class="performance-label">
                                 Accuracy
                             </div>
+
 
                             <div class="bar-track">
 
@@ -682,6 +759,7 @@
 
                             </div>
 
+
                             <strong id="accuracyBarValue">
                                 —
                             </strong>
@@ -689,11 +767,15 @@
                         </div>
 
 
+                        <!-- PRECISION -->
+
                         <div class="performance-row">
+
 
                             <div class="performance-label">
                                 Precision
                             </div>
+
 
                             <div class="bar-track">
 
@@ -704,6 +786,7 @@
 
                             </div>
 
+
                             <strong id="precisionBarValue">
                                 —
                             </strong>
@@ -711,11 +794,15 @@
                         </div>
 
 
+                        <!-- RECALL -->
+
                         <div class="performance-row">
+
 
                             <div class="performance-label">
                                 Recall
                             </div>
+
 
                             <div class="bar-track">
 
@@ -726,6 +813,7 @@
 
                             </div>
 
+
                             <strong id="recallBarValue">
                                 —
                             </strong>
@@ -733,11 +821,15 @@
                         </div>
 
 
+                        <!-- F1-SCORE -->
+
                         <div class="performance-row">
+
 
                             <div class="performance-label">
                                 F1-Score
                             </div>
+
 
                             <div class="bar-track">
 
@@ -748,6 +840,7 @@
 
                             </div>
 
+
                             <strong id="f1BarValue">
                                 —
                             </strong>
@@ -755,11 +848,15 @@
                         </div>
 
 
+                        <!-- ROC-AUC -->
+
                         <div class="performance-row">
+
 
                             <div class="performance-label">
                                 ROC-AUC
                             </div>
+
 
                             <div class="bar-track">
 
@@ -769,6 +866,7 @@
                                 ></div>
 
                             </div>
+
 
                             <strong id="rocBarValue">
                                 —
@@ -788,11 +886,13 @@
 
                 <div class="interpretation-section">
 
+
                     <div>
 
                         <span class="section-kicker">
                             EVALUATION GUIDE
                         </span>
+
 
                         <h2>
                             What each metric tells you
@@ -804,15 +904,19 @@
                     <div class="guide-grid">
 
 
+                        <!-- PRECISION -->
+
                         <div class="guide-card">
 
                             <span class="guide-number">
                                 01
                             </span>
 
+
                             <h3>
                                 Precision
                             </h3>
+
 
                             <p>
 
@@ -824,15 +928,19 @@
                         </div>
 
 
+                        <!-- RECALL -->
+
                         <div class="guide-card">
 
                             <span class="guide-number">
                                 02
                             </span>
 
+
                             <h3>
                                 Recall
                             </h3>
+
 
                             <p>
 
@@ -844,15 +952,19 @@
                         </div>
 
 
+                        <!-- F1-SCORE -->
+
                         <div class="guide-card">
 
                             <span class="guide-number">
                                 03
                             </span>
 
+
                             <h3>
                                 F1-Score
                             </h3>
+
 
                             <p>
 
@@ -864,15 +976,19 @@
                         </div>
 
 
+                        <!-- ROC-AUC -->
+
                         <div class="guide-card">
 
                             <span class="guide-number">
                                 04
                             </span>
 
+
                             <h3>
                                 ROC-AUC
                             </h3>
+
 
                             <p>
 
@@ -890,7 +1006,7 @@
 
 
                 <!-- =================================================
-                     ERROR
+                     ERROR MESSAGE
                 ================================================== -->
 
                 <div
@@ -898,9 +1014,11 @@
                     class="error-message hidden"
                 >
 
+
                     <strong>
                         API Connection Error
                     </strong>
+
 
                     <span id="errorText">
                         Unable to load model metrics.
@@ -924,13 +1042,16 @@
 
         <div class="container">
 
+
             <div class="footer-content">
+
 
                 <div>
 
                     <strong>
                         ModelEval AI
                     </strong>
+
 
                     <span>
                         Classification Performance Evaluation System
@@ -958,12 +1079,16 @@
     </footer>
 
 
-    <!-- JAVASCRIPT -->
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
 
     <script
         src="script.js"
     ></script>
 
+
 </body>
 
 </html>
+```
