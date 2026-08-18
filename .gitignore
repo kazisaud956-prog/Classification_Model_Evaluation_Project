@@ -1,0 +1,30 @@
+# Python Byte-compiled / optimized
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+venv/
+.env
+.vEnv/
+ENV/
+
+# IDE and Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+
+# Project-specific Data, Trained Models, and Generated Outputs
+backend/
+data/
+models/
+outputs/
+*.pkl
+*.csv
+*.png
+*.jpg

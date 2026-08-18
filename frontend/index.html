@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="ML Classification Performance Evaluation Dashboard"
+    >
+
+    <title>
+        ModelEval AI — Classification Performance
+    </title>
+
+    <!-- Google Fonts -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Stylesheet -->
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         PAGE LOADER
+    ====================================================== -->
+
+    <div
+        id="pageLoader"
+        class="page-loader"
+    >
+
+        <div class="loader-content">
+
+            <div class="loader-logo">
+                ME
+            </div>
+
+            <div class="loader-spinner"></div>
+
+            <p>
+                Loading evaluation engine...
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         NAVBAR
+    ====================================================== -->
+
+    <header class="navbar">
+
+        <div class="nav-container">
+
+
+            <div class="brand">
+
+                <div class="brand-icon">
+                    ME
+                </div>
+
+                <div>
+
+                    <div class="brand-name">
+                        Model<span>Eval</span>
+                    </div>
+
+                    <div class="brand-subtitle">
+                        AI PERFORMANCE LAB
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="nav-status">
+
+                <span class="status-dot"></span>
+
+                MODEL ONLINE
+
+            </div>
+
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         HERO
+    ====================================================== -->
+
+    <main>
+
+        <section class="hero">
+
+            <div class="hero-grid"></div>
+
+            <div class="hero-glow glow-one"></div>
+
+            <div class="hero-glow glow-two"></div>
+
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+
+                    <span>
+                        ✦
+                    </span>
+
+                    MACHINE LEARNING EVALUATION
+
+                </div>
+
+
+                <h1>
+
+                    Accuracy isn't the
+                    <br>
+
+                    <span class="gradient-text">
+                        whole story.
+                    </span>
+
+                </h1>
+
+
+                <p>
+
+                    Evaluate your classification model beyond
+                    accuracy with precision, recall, F1-score,
+                    confusion matrix and ROC-AUC.
+
+                </p>
+
+
+                <div class="hero-tags">
+
+                    <span>
+                        LOGISTIC REGRESSION
+                    </span>
+
+                    <span>
+                        IMBALANCED DATA
+                    </span>
+
+                    <span>
+                        SCIKIT-LEARN
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             DASHBOARD
+        ================================================== -->
+
+        <section class="dashboard">
+
+            <div class="container">
+
+
+                <!-- HEADER -->
+
+                <div class="dashboard-heading">
+
+                    <div>
+
+                        <span class="section-kicker">
+                            PERFORMANCE OVERVIEW
+                        </span>
+
+                        <h2>
+                            Model Evaluation
+                        </h2>
+
+                    </div>
+
+
+                    <div class="model-badge">
+
+                        <span class="pulse"></span>
+
+                        LOGISTIC REGRESSION
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     METRIC CARDS
+                ================================================== -->
+
+                <div class="metrics-grid">
+
+
+                    <div class="metric-card">
+
+                        <div class="metric-top">
+
+                            <span class="metric-label">
+                                ACCURACY
+                            </span>
+
+                            <span class="metric-icon">
+                                ◉
+                            </span>
+
+                        </div>
+
+
+                        <div
+                            id="accuracy"
+                            class="metric-value"
+                        >
+                            —
+                        </div>
+
+
+                        <div class="metric-description">
+
+                            Overall correct predictions
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="metric-card highlight">
+
+                        <div class="metric-top">
+
+                            <span class="metric-label">
+                                PRECISION
+                            </span>
+
+                            <span class="metric-icon">
+                                ◈
+                            </span>
+
+                        </div>
+
+
+                        <div
+                            id="precision"
+                            class="metric-value"
+                        >
+                            —
+                        </div>
+
+
+                        <div class="metric-description">
+
+                            Positive predictions that were correct
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="metric-card">
+
+                        <div class="metric-top">
+
+                            <span class="metric-label">
+                                RECALL
+                            </span>
+
+                            <span class="metric-icon">
+                                ↗
+                            </span>
+
+                        </div>
+
+
+                        <div
+                            id="recall"
+                            class="metric-value"
+                        >
+                            —
+                        </div>
+
+
+                        <div class="metric-description">
+
+                            Actual positives successfully detected
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="metric-card">
+
+                        <div class="metric-top">
+
+                            <span class="metric-label">
+                                F1-SCORE
+                            </span>
+
+                            <span class="metric-icon">
+                                F1
+                            </span>
+
+                        </div>
+
+
+                        <div
+                            id="f1Score"
+                            class="metric-value"
+                        >
+                            —
+                        </div>
+
+
+                        <div class="metric-description">
+
+                            Balance between precision and recall
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="metric-card roc-card">
+
+                        <div class="metric-top">
+
+                            <span class="metric-label">
+                                ROC-AUC
+                            </span>
+
+                            <span class="metric-icon">
+                                ∿
+                            </span>
+
+                        </div>
+
+
+                        <div
+                            id="rocAuc"
+                            class="metric-value"
+                        >
+                            —
+                        </div>
+
+
+                        <div class="metric-description">
+
+                            Class separation capability
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- =================================================
+                     MAIN ANALYTICS GRID
+                ================================================== -->
+
+                <div class="analytics-grid">
+
+
+                    <!-- CONFUSION MATRIX -->
+
+                    <div class="panel confusion-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <span class="panel-kicker">
+                                    CLASSIFICATION RESULTS
+                                </span>
+
+                                <h3>
+                                    Confusion Matrix
+                                </h3>
+
+                            </div>
+
+
+                            <span class="panel-badge">
+                                2 × 2
+                            </span>
+
+                        </div>
+
+
+                        <div class="confusion-matrix">
+
+
+                            <div class="axis-label predicted">
+                                PREDICTED
+                            </div>
+
+
+                            <div class="matrix-content">
+
+
+                                <div class="matrix-y-label">
+                                    ACTUAL
+                                </div>
+
+
+                                <div class="matrix-grid">
+
+
+                                    <div class="matrix-corner"></div>
+
+
+                                    <div class="matrix-heading">
+                                        Class 0
+                                    </div>
+
+                                    <div class="matrix-heading">
+                                        Class 1
+                                    </div>
+
+
+                                    <div class="matrix-heading side">
+                                        Class 0
+                                    </div>
+
+
+                                    <div
+                                        id="trueNegative"
+                                        class="matrix-cell tn"
+                                    >
+                                        —
+                                    </div>
+
+
+                                    <div
+                                        id="falsePositive"
+                                        class="matrix-cell fp"
+                                    >
+                                        —
+                                    </div>
+
+
+                                    <div class="matrix-heading side">
+                                        Class 1
+                                    </div>
+
+
+                                    <div
+                                        id="falseNegative"
+                                        class="matrix-cell fn"
+                                    >
+                                        —
+                                    </div>
+
+
+                                    <div
+                                        id="truePositive"
+                                        class="matrix-cell tp"
+                                    >
+                                        —
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="matrix-legend">
+
+                            <span>
+                                <i class="legend-dot tn-dot"></i>
+                                True Negative
+                            </span>
+
+                            <span>
+                                <i class="legend-dot fp-dot"></i>
+                                False Positive
+                            </span>
+
+                            <span>
+                                <i class="legend-dot fn-dot"></i>
+                                False Negative
+                            </span>
+
+                            <span>
+                                <i class="legend-dot tp-dot"></i>
+                                True Positive
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- WHY ACCURACY FAILS -->
+
+                    <div class="panel insight-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <span class="panel-kicker">
+                                    ML INSIGHT
+                                </span>
+
+                                <h3>
+                                    Why Accuracy Can Mislead
+                                </h3>
+
+                            </div>
+
+                            <span class="insight-icon">
+                                !
+                            </span>
+
+                        </div>
+
+
+                        <div class="insight-content">
+
+                            <div class="imbalance-visual">
+
+                                <div
+                                    id="classZeroBar"
+                                    class="class-bar class-zero"
+                                >
+
+                                    <span>
+                                        Class 0
+                                    </span>
+
+                                    <strong>
+                                        95%
+                                    </strong>
+
+                                </div>
+
+
+                                <div
+                                    id="classOneBar"
+                                    class="class-bar class-one"
+                                >
+
+                                    <span>
+                                        Class 1
+                                    </span>
+
+                                    <strong>
+                                        5%
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <p>
+
+                                With highly imbalanced data, a model
+                                can achieve high accuracy simply by
+                                predicting the majority class.
+
+                            </p>
+
+
+                            <div class="insight-example">
+
+                                <span>
+                                    DUMMY MODEL
+                                </span>
+
+                                <strong>
+                                    95% Accuracy
+                                </strong>
+
+                                <small>
+                                    0% Recall on minority class
+                                </small>
+
+                            </div>
+
+
+                            <p class="insight-conclusion">
+
+                                That's why precision, recall,
+                                F1-score and ROC-AUC provide a much
+                                more meaningful evaluation.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- =================================================
+                     PERFORMANCE CHART
+                ================================================== -->
+
+                <div class="panel performance-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <span class="panel-kicker">
+                                METRIC COMPARISON
+                            </span>
+
+                            <h3>
+                                Performance Across Metrics
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="performance-bars">
+
+
+                        <div class="performance-row">
+
+                            <div class="performance-label">
+                                Accuracy
+                            </div>
+
+                            <div class="bar-track">
+
+                                <div
+                                    id="accuracyBar"
+                                    class="bar-fill"
+                                ></div>
+
+                            </div>
+
+                            <strong id="accuracyBarValue">
+                                —
+                            </strong>
+
+                        </div>
+
+
+                        <div class="performance-row">
+
+                            <div class="performance-label">
+                                Precision
+                            </div>
+
+                            <div class="bar-track">
+
+                                <div
+                                    id="precisionBar"
+                                    class="bar-fill"
+                                ></div>
+
+                            </div>
+
+                            <strong id="precisionBarValue">
+                                —
+                            </strong>
+
+                        </div>
+
+
+                        <div class="performance-row">
+
+                            <div class="performance-label">
+                                Recall
+                            </div>
+
+                            <div class="bar-track">
+
+                                <div
+                                    id="recallBar"
+                                    class="bar-fill"
+                                ></div>
+
+                            </div>
+
+                            <strong id="recallBarValue">
+                                —
+                            </strong>
+
+                        </div>
+
+
+                        <div class="performance-row">
+
+                            <div class="performance-label">
+                                F1-Score
+                            </div>
+
+                            <div class="bar-track">
+
+                                <div
+                                    id="f1Bar"
+                                    class="bar-fill"
+                                ></div>
+
+                            </div>
+
+                            <strong id="f1BarValue">
+                                —
+                            </strong>
+
+                        </div>
+
+
+                        <div class="performance-row">
+
+                            <div class="performance-label">
+                                ROC-AUC
+                            </div>
+
+                            <div class="bar-track">
+
+                                <div
+                                    id="rocBar"
+                                    class="bar-fill"
+                                ></div>
+
+                            </div>
+
+                            <strong id="rocBarValue">
+                                —
+                            </strong>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     INTERPRETATION
+                ================================================== -->
+
+                <div class="interpretation-section">
+
+                    <div>
+
+                        <span class="section-kicker">
+                            EVALUATION GUIDE
+                        </span>
+
+                        <h2>
+                            What each metric tells you
+                        </h2>
+
+                    </div>
+
+
+                    <div class="guide-grid">
+
+
+                        <div class="guide-card">
+
+                            <span class="guide-number">
+                                01
+                            </span>
+
+                            <h3>
+                                Precision
+                            </h3>
+
+                            <p>
+
+                                Measures how trustworthy positive
+                                predictions are.
+
+                            </p>
+
+                        </div>
+
+
+                        <div class="guide-card">
+
+                            <span class="guide-number">
+                                02
+                            </span>
+
+                            <h3>
+                                Recall
+                            </h3>
+
+                            <p>
+
+                                Measures how many actual positive
+                                cases the model successfully finds.
+
+                            </p>
+
+                        </div>
+
+
+                        <div class="guide-card">
+
+                            <span class="guide-number">
+                                03
+                            </span>
+
+                            <h3>
+                                F1-Score
+                            </h3>
+
+                            <p>
+
+                                Combines precision and recall into
+                                one balanced score.
+
+                            </p>
+
+                        </div>
+
+
+                        <div class="guide-card">
+
+                            <span class="guide-number">
+                                04
+                            </span>
+
+                            <h3>
+                                ROC-AUC
+                            </h3>
+
+                            <p>
+
+                                Measures how effectively the model
+                                separates the two classes.
+
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     ERROR
+                ================================================== -->
+
+                <div
+                    id="errorMessage"
+                    class="error-message hidden"
+                >
+
+                    <strong>
+                        API Connection Error
+                    </strong>
+
+                    <span id="errorText">
+                        Unable to load model metrics.
+                    </span>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="footer-content">
+
+                <div>
+
+                    <strong>
+                        ModelEval AI
+                    </strong>
+
+                    <span>
+                        Classification Performance Evaluation System
+                    </span>
+
+                </div>
+
+
+                <div class="footer-tech">
+
+                    Python
+                    •
+                    Scikit-Learn
+                    •
+                    Flask
+                    •
+                    Machine Learning
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script
+        src="script.js"
+    ></script>
+
+</body>
+
+</html>
